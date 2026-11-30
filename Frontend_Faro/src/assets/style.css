@@ -1,0 +1,469 @@
+/* ==========================================================
+   FARO - Stili condivisi da tutte le pagine
+   ========================================================== */
+
+/* ANIMAZIONE FASCIO DI LUCE VISTO DI PROFILO CON PROSPETTIVA 3D (schermata di caricamento) */
+.lighthouse {
+    perspective: 800px;
+}
+
+/* Fascio conico di luce agganciato alla lanterna */
+.beam {
+    position: absolute;
+    top: 68px; /* Ancorato esattamente al centro della lanterna (cy=68) */
+    left: 50%;
+    width: 500px;
+    height: 300px;
+    margin-left: -250px;
+    transform-origin: top center;
+    pointer-events: none;
+    z-index: 25;
+    background: conic-gradient(
+        from 150deg at 50% 0%,
+        rgba(0, 240, 255, 0.85) 0deg,
+        rgba(0, 240, 255, 0.35) 20deg,
+        rgba(0, 240, 255, 0.05) 40deg,
+        transparent 55deg,
+        transparent 360deg
+    );
+    filter: drop-shadow(0 0 25px rgba(0, 240, 255, 0.6));
+    animation: sweep 4s ease-in-out infinite alternate;
+}
+
+/* Bagliore frontale quando la luce incrocia lo sguardo dell'osservatore */
+.flare {
+    position: absolute;
+    top: 52px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 80px;
+    background: radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(0,240,255,0.9) 35%, rgba(0,240,255,0) 70%);
+    border-radius: 50%;
+    z-index: 30;
+    pointer-events: none;
+    animation: flare-pulse 4s ease-in-out infinite alternate;
+}
+
+@keyframes sweep {
+    0% {
+        transform: rotate(-65deg) scaleX(0.7) scaleY(0.9);
+        opacity: 0.3;
+    }
+    30% {
+        opacity: 0.85;
+    }
+    50% {
+        transform: rotate(0deg) scaleX(1.3) scaleY(1.1);
+        opacity: 1;
+    }
+    70% {
+        opacity: 0.85;
+    }
+    100% {
+        transform: rotate(65deg) scaleX(0.7) scaleY(0.9);
+        opacity: 0.3;
+    }
+}
+
+@keyframes flare-pulse {
+    0%, 100% {
+        opacity: 0.1;
+        transform: translateX(-50%) scale(0.6);
+    }
+    50% {
+        opacity: 1;
+        transform: translateX(-50%) scale(1.6);
+    }
+}
+
+/* Base */
+html, body {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #030712;
+    color: #f3f4f6;
+    font-family: 'Inter', sans-serif;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* ==========================================================
+   GLASSMORPHISM (come nel mockup Figma)
+   Pannelli semi-trasparenti che sfocano ciò che hanno dietro
+   (mappa o bagliori colorati), con bordo luminoso in alto a sinistra.
+   ========================================================== */
+.glass-panel {
+    background:
+        linear-gradient(135deg, rgba(150, 195, 255, 0.26) 0%, rgba(255, 255, 255, 0.07) 40%, rgba(60, 110, 220, 0.14) 100%),
+        rgba(14, 28, 66, 0.52);
+    backdrop-filter: blur(28px) saturate(190%) brightness(1.1);
+    -webkit-backdrop-filter: blur(28px) saturate(190%) brightness(1.1);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-top-color: rgba(255, 255, 255, 0.50);
+    border-left-color: rgba(255, 255, 255, 0.38);
+}
+
+/* Card dentro un pannello vetro: velo chiaro, niente secondo blur */
+.glass-card {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.04) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-top-color: rgba(255, 255, 255, 0.34);
+}
+
+/* Bagliori di luce colorata sopra la mappa e sotto i pannelli:
+   danno al vetro qualcosa di luminoso da sfocare (come nel Figma). */
+.map-glow {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 12% 8%,  rgba(0, 120, 255, 0.40) 0%, transparent 38%),
+        radial-gradient(circle at 92% 30%, rgba(0, 240, 255, 0.26) 0%, transparent 40%),
+        radial-gradient(circle at 70% 95%, rgba(120, 90, 255, 0.30) 0%, transparent 42%);
+}
+
+/* Barre a tutta larghezza (dock di navigazione, pannello percorsi) */
+.glass-dock {
+    background:
+        linear-gradient(180deg, rgba(150, 195, 255, 0.20) 0%, rgba(255, 255, 255, 0.05) 100%),
+        rgba(14, 28, 66, 0.55);
+    backdrop-filter: blur(28px) saturate(190%) brightness(1.1);
+    -webkit-backdrop-filter: blur(28px) saturate(190%) brightness(1.1);
+}
+
+.glass-input {
+    background: rgba(6, 12, 28, 0.45);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.20);
+    transition: all 0.25s ease;
+}
+.glass-input:focus {
+    border-color: #00f0ff;
+    box-shadow: 0 0 14px rgba(0, 240, 255, 0.35);
+}
+
+/* Bagliori colorati dietro i pannelli (login e registrazione):
+   senza qualcosa da sfocare, il vetro non si vede. */
+.aurora-bg {
+    position: relative;
+    isolation: isolate;
+}
+.aurora-bg::before,
+.aurora-bg::after {
+    content: '';
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: -1;
+}
+.aurora-bg::before {
+    width: 65vmax; height: 65vmax;
+    top: -22vmax; left: -18vmax;
+    background: radial-gradient(circle, rgba(0, 102, 255, 0.55) 0%, transparent 65%);
+}
+.aurora-bg::after {
+    width: 60vmax; height: 60vmax;
+    bottom: -28vmax; right: -18vmax;
+    background: radial-gradient(circle, rgba(0, 240, 255, 0.28) 0%, transparent 65%);
+}
+
+/* Focus visibile su tutti gli elementi interattivi (WCAG 2.4.7) */
+:focus-visible {
+    outline: 2px solid #00f0ff;
+    outline-offset: 2px;
+}
+/* Checkbox del consenso: la spunta compare solo quando è selezionata */
+.consent-box i { opacity: 0; transform: scale(0.6); transition: opacity .15s ease, transform .15s ease; }
+.peer:checked + .consent-box i { opacity: 1; transform: scale(1); }
+
+/* Pulsante "occhio" per mostrare/nascondere la password */
+.pw-toggle {
+    position: absolute; right: 0.5rem; top: 0.375rem;
+    width: 2.25rem; height: 2.25rem; border-radius: 9999px;
+    display: flex; align-items: center; justify-content: center;
+    color: #9ca3af; background: transparent; border: 0; cursor: pointer;
+}
+.pw-toggle:hover { color: #ffffff; background: rgba(255,255,255,.08); }
+
+/* La checkbox della registrazione è nascosta: mostra il focus sul suo riquadro */
+.peer:focus-visible + div {
+    outline: 3px solid #00f0ff;
+    outline-offset: 2px;
+}
+
+/* Rispetta la preferenza di sistema "riduci animazioni" (WCAG 2.3.3) */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+    .beam, .flare { display: none; }
+}
+
+/* Gradient Action Buttons */
+.btn-blue {
+    background: linear-gradient(135deg, #00f0ff 0%, #0066ff 100%);
+    box-shadow: 0 4px 18px rgba(0, 240, 255, 0.4);
+    transition: all 0.2s ease;
+}
+.btn-blue:hover {
+    box-shadow: 0 6px 24px rgba(0, 240, 255, 0.6);
+    transform: translateY(-1px);
+}
+.btn-blue:active {
+    transform: translateY(1px);
+}
+
+.btn-red {
+    background: linear-gradient(135deg, #ff3b5c 0%, #d50000 100%);
+    box-shadow: 0 4px 18px rgba(255, 59, 92, 0.45);
+    transition: all 0.2s ease;
+}
+.btn-red:hover {
+    box-shadow: 0 6px 24px rgba(255, 59, 92, 0.65);
+    transform: translateY(-1px);
+}
+
+/* Mappa MapLibre: il colore vero è deciso in js/map-style.js */
+.maplibregl-map {
+    width: 100%;
+    height: 100%;
+    background: #0f1c36;
+    font-family: inherit;
+}
+
+.maplibregl-canvas:focus {
+    outline: none;
+}
+
+/* Attribuzione discreta a tema scuro */
+.maplibregl-ctrl-attrib {
+    background: rgba(5, 10, 21, 0.6) !important;
+    color: #7f93b3 !important;
+    font-size: 10px;
+}
+.maplibregl-ctrl-attrib a {
+    color: #9db3d6 !important;
+}
+
+/* Posizione dell'utente: pallino bianco con anello azzurro, come nel Figma */
+.user-marker {
+    width: 22px;
+    height: 22px;
+    background: #ffffff;
+    border: 5px solid #2ea0f2;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px #ffffff, 0 0 18px rgba(46, 160, 242, 0.75);
+    animation: pulse-ring 2s infinite;
+}
+
+@keyframes pulse-ring {
+    0% { box-shadow: 0 0 0 2px #ffffff, 0 0 0 2px rgba(46, 160, 242, 0.8); }
+    70% { box-shadow: 0 0 0 2px #ffffff, 0 0 0 16px rgba(46, 160, 242, 0); }
+    100% { box-shadow: 0 0 0 2px #ffffff, 0 0 0 2px rgba(46, 160, 242, 0); }
+}
+
+/* Segnalazioni: pallino rosso con bordo bianco, come nel Figma */
+.hazard-marker {
+    width: 18px;
+    height: 18px;
+    background: #f0566e;
+    border: 2.5px solid #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 0 14px rgba(240, 86, 110, 0.7);
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: rgba(5, 10, 21, 0.5);
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(0, 240, 255, 0.3);
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 240, 255, 0.6);
+}
+
+/* ==========================================================
+   LEGGIBILITÀ: grigi più chiari e testi piccoli un po' più grandi
+   ("body" davanti alle classi Tailwind ne alza la priorità)
+   ========================================================== */
+body .text-gray-300 { color: #e3eafa; }
+body .text-gray-400 { color: #c3cee6; }
+body .text-gray-500 { color: #aebbd6; }
+body .text-xs  { font-size: 0.8125rem; line-height: 1.25rem; }   /* 13px invece di 12px */
+body .text-sm  { font-size: 0.9375rem; line-height: 1.4rem; }    /* 15px invece di 14px */
+body .text-red-400   { color: #ff8fa3; }
+body .text-amber-300 { color: #ffe08a; }
+body .font-medium { font-weight: 600; }
+::placeholder { color: #b4c0da; opacity: 1; }
+
+/* ==========================================================
+   TUTTO VISIBILE SENZA SCORRERE
+   (in modalità accessibile resta lo scorrimento: il testo è più grande)
+   ========================================================== */
+
+/* Niente barre di scorrimento visibili */
+html:not(.a11y) * { scrollbar-width: none; }
+html:not(.a11y) *::-webkit-scrollbar { display: none; }
+
+/* Tutta l'interfaccia (rem) si adatta all'altezza dello schermo: 16px da 700px in su, fino a 13px sugli schermi bassi */
+html:not(.a11y) { font-size: clamp(13px, 2.3vh, 16px); }
+
+/* Su telefono o schermi bassi: via le parti decorative del login */
+@media (max-width: 767px), (max-height: 700px) {
+    .hide-small { display: none !important; }
+}
+
+/* Schermi bassi o stretti: spazi più compatti */
+@media (max-height: 760px), (max-width: 767px) {
+    html:not(.a11y) body[data-page="login"] main > section,
+    html:not(.a11y) body[data-page="register"] main > section {
+        padding: 3.25rem 0.75rem 0.5rem !important;
+    }
+    html:not(.a11y) body[data-page="login"] .glass-panel,
+    html:not(.a11y) body[data-page="register"] .glass-panel { padding: 1rem !important; }
+    html:not(.a11y) body[data-page="login"] [class*="space-y-"] > * + *,
+    html:not(.a11y) body[data-page="register"] [class*="space-y-"] > * + * { margin-top: 0.55rem !important; }
+    html:not(.a11y) body[data-page="login"] .py-3\.5,
+    html:not(.a11y) body[data-page="register"] .py-3\.5 { padding-top: 0.65rem !important; padding-bottom: 0.65rem !important; }
+    html:not(.a11y) body[data-page="login"] .my-3 { margin-block: 0.15rem !important; }
+    html:not(.a11y) body[data-page="login"] .pt-4,
+    html:not(.a11y) body[data-page="register"] .pt-3 { padding-top: 0.6rem !important; }
+
+    html:not(.a11y) body[data-page="route"] .glass-panel.absolute.bottom-0 { padding: 0.75rem !important; }
+    html:not(.a11y) body[data-page="route"] [data-route] { padding: 0.55rem 0.75rem !important; }
+    html:not(.a11y) body[data-page="route"] .space-y-4 > * + *,
+    html:not(.a11y) body[data-page="route"] .space-y-3 > * + * { margin-top: 0.45rem !important; }
+    html:not(.a11y) body[data-page="route"] .mt-4 { margin-top: 0.5rem !important; }
+}
+
+/* ==========================================================
+   BARRA DI NAVIGAZIONE ANIMATA
+   ========================================================== */
+.nav-bar {
+    position: fixed;
+    z-index: 30;
+    left: 50%;
+    bottom: 0.75rem;
+    transform: translateX(-50%);
+    width: min(94%, 30rem);
+    padding: 0.375rem;
+    border-radius: 1.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-top-color: rgba(255, 255, 255, 0.5);
+}
+.nav-track {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(var(--n, 4), 1fr);
+}
+/* Pillola che scivola da una scheda all'altra, con un piccolo "rimbalzo" finale */
+.nav-indicator {
+    position: absolute;
+    top: 0; bottom: 0; left: 0;
+    width: calc(100% / var(--n, 4));
+    border-radius: 1.35rem;
+    background: linear-gradient(135deg, #0a6bd6, #0046b0);
+    border: 1px solid rgba(160, 220, 255, 0.55);
+    box-shadow: 0 4px 18px rgba(0, 150, 255, 0.45);
+    transform: translateX(calc(var(--i, 0) * 100%));
+    transition: transform 0.55s cubic-bezier(0.34, 1.45, 0.5, 1);
+}
+.nav-item {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+    padding: 0.55rem 0.25rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #c3cee6;
+    border-radius: 1.35rem;
+    transition: color 0.3s ease;
+}
+.nav-item i { font-size: 1.1rem; }
+.nav-item[aria-current="page"] { color: #ffffff; }
+/* L'icona della scheda attiva "salta" appena arriva l'indicatore */
+.nav-item[aria-current="page"] i { animation: nav-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s both; }
+@keyframes nav-pop {
+    0%   { transform: translateY(5px) scale(0.6); }
+    60%  { transform: translateY(-4px) scale(1.25); }
+    100% { transform: translateY(0) scale(1); }
+}
+.no-labels .nav-label { display: none; }
+
+/* ==========================================================
+   COMPONENTI DELLE NUOVE PAGINE
+   ========================================================== */
+/* Segnalazioni: riquadri */
+.report-tile { transition: transform 0.15s ease, border-color 0.2s ease; }
+.report-tile:active { transform: scale(0.96); }
+.report-tile.report-sent { border-color: #00e676; box-shadow: 0 0 22px rgba(0, 230, 118, 0.5); }
+
+/* Dissolvenza della mappa all'apertura */
+.map-fade { opacity: 0; transition: opacity 0.45s ease; }
+.map-fade.map-ready { opacity: 1; }
+
+/* Misure comuni: pannelli, pulsanti e barra in basso hanno la stessa larghezza e la stessa distanza dalla barra */
+:root { --nav-clearance: 6.5rem; }
+.dock-width { width: min(94%, 30rem); margin-inline: auto; }
+.nav-mb { margin-bottom: var(--nav-clearance); }
+.nav-bottom { bottom: var(--nav-clearance); }
+
+/* Viste della stessa pagina (Mappa / Avvisi).
+   IMPORTANTE: il contenitore NON cambia opacità. Un genitore con opacità < 1 impedisce ai pannelli vetro
+   figli di sfocare la mappa, e il vetro "scatta" appena l'opacità arriva a 1 (era il difetto di prima).
+   Il contenitore scorre soltanto; la dissolvenza è applicata ai singoli elementi. */
+.view-panel { transition: transform 0.35s ease, visibility 0s; }
+.view-panel.is-hidden {
+    visibility: hidden;
+    pointer-events: none !important;
+    transform: translateY(14px);
+    transition: transform 0.3s ease, visibility 0s linear 0.3s;
+}
+.view-panel :is(.glass-panel, .glass-card, button, h1, p, label) {
+    transition: opacity 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.25s ease;
+}
+.view-panel.is-hidden :is(.glass-panel, .glass-card, button, h1, p, label) { opacity: 0; }
+
+/* L'attributo "hidden" deve vincere sempre: le classi Tailwind come "flex" lo annullavano
+   (era il motivo per cui "Crea gruppo" si vedeva anche nella scheda Cerca) */
+[hidden] { display: none !important; }
+
+/* Icone dentro i campi (login, registrazione, Tandem): i campi ora sfocano ciò che hanno dietro
+   e sfocavano anche le icone. Le portiamo sopra il campo. */
+.relative > i.absolute, .relative > svg.absolute { z-index: 10; pointer-events: none; }
+
+/* Selettore lingua IT / EN / DE fisso in alto a sinistra (solo login e registrazione) */
+.lang-float { position: fixed; top: 0.75rem; left: 0.75rem; z-index: 150; display: flex; gap: 0.3rem; }
+.lang-float .lang-btn { width: 2.75rem; height: 2.75rem; padding: 0; font-size: 0.8rem; }
+
+
+/* Schede del pannello informativa */
+.privacy-tab { background: rgba(255,255,255,.06); color: #d1d5db; border: 1px solid rgba(255,255,255,.12); transition: background .15s ease; }
+.privacy-tab[aria-selected="true"] { background: rgba(0,240,255,.18); color: #ffffff; border-color: rgba(0,240,255,.5); }
+
+/* Pulsanti lingua IT / EN / DE */
+.lang-btn {
+    padding: 0.65rem 0; border-radius: 9999px; font-size: 0.85rem; font-weight: 700; color: #e3eafa;
+    background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.2);
+}
+.lang-btn[aria-pressed="true"] {
+    background: linear-gradient(135deg, #0a6bd6, #0046b0); border-color: rgba(160, 220, 255, 0.6); color: #fff;
+}

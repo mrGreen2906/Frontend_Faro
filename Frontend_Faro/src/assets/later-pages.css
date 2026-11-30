@@ -1,0 +1,131 @@
+/* Stili di Tandem / Profilo / Admin: NON importato.
+   Importalo in main.js quando aggiungi quelle pagine.
+   Attenzione: .chat-* collide con le classi .chat-* di DaisyUI. */
+/* Tandem: schede */
+.tandem-tab {
+    display: flex; align-items: center; justify-content: center; gap: 0.4rem;
+    padding: 0.65rem 0.5rem; border-radius: 9999px;
+    font-size: 0.85rem; font-weight: 700; color: #e3eafa;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: background 0.25s ease, color 0.25s ease;
+}
+.tandem-tab[aria-selected="true"] {
+    background: linear-gradient(135deg, #0a6bd6, #0046b0);
+    border-color: rgba(160, 220, 255, 0.6);
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(0, 150, 255, 0.4);
+}
+
+/* Profilo: interruttore SÌ/NO e selettore lingua */
+.switch {
+    position: relative; flex-shrink: 0;
+    width: 3.9rem; height: 2rem; border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    transition: background 0.25s ease;
+}
+.switch[aria-checked="true"] { background: #0a6bd6; }
+.switch-knob {
+    position: absolute; top: 0.2rem; left: 0.2rem;
+    width: 1.5rem; height: 1.5rem; border-radius: 50%;
+    background: #fff; transition: transform 0.25s ease;
+}
+.switch[aria-checked="true"] .switch-knob { transform: translateX(1.9rem); }
+.switch-text {
+    position: absolute; top: 50%; right: 0.55rem; transform: translateY(-50%);
+    font-size: 0.65rem; font-weight: 800; color: #fff;
+}
+.switch[aria-checked="true"] .switch-text { left: 0.55rem; right: auto; }
+
+
+
+/* ==========================================================
+   Chat del Tandem (finestra che sale dal basso)
+   ========================================================== */
+.adm-select option { background: #0b1220; color: #fff; }
+
+.chat-sheet { position: fixed; inset: 0; z-index: 70; background: rgba(2, 6, 15, 0.72); backdrop-filter: blur(3px); display: flex; align-items: flex-end; justify-content: center; }
+.chat-sheet[hidden] { display: none; }
+.chat-panel {
+    width: 100%; max-width: 30rem; height: min(88vh, 42rem);
+    display: flex; flex-direction: column; gap: 0.7rem; padding: 0.6rem 1rem 1rem;
+    border-radius: 1.75rem 1.75rem 0 0;
+    background: linear-gradient(180deg, rgba(22, 42, 92, 0.98) 0%, rgba(8, 16, 38, 0.99) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.18); border-bottom: none;
+    box-shadow: 0 -18px 60px rgba(0, 0, 0, 0.6);
+    animation: chat-sheet-up 0.32s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+@media (min-width: 640px) {
+    .chat-sheet { align-items: center; }
+    .chat-panel { border-radius: 1.75rem; border-bottom: 1px solid rgba(255, 255, 255, 0.18); padding-top: 1rem; }
+    .chat-handle { display: none; }
+}
+.chat-handle { width: 2.6rem; height: 0.3rem; border-radius: 9999px; background: rgba(255, 255, 255, 0.3); margin: 0 auto; flex: none; }
+
+/* Intestazione: icona gruppo, tragitto, chiudi */
+.chat-header { display: flex; align-items: center; gap: 0.75rem; flex: none; }
+.chat-header-icon { width: 2.9rem; height: 2.9rem; flex: none; border-radius: 1rem; display: flex; align-items: center; justify-content: center;
+                    color: #fff; font-size: 1.15rem; background: linear-gradient(135deg, #00c6ff, #0066ff); box-shadow: 0 4px 16px rgba(0, 150, 255, 0.45); }
+.chat-title { font-size: 1.05rem; font-weight: 800; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chat-sub { font-size: 0.78rem; color: #b8c6e6; margin-top: 0.1rem; }
+.chat-close { width: 2.75rem; height: 2.75rem; flex: none; border-radius: 9999px; color: #fff; display: flex; align-items: center; justify-content: center;
+              background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.22); }
+.chat-close:hover { background: rgba(255, 255, 255, 0.2); }
+
+/* Avviso: solo messaggi predefiniti */
+.chat-note { display: flex; align-items: center; gap: 0.5rem; flex: none; font-size: 0.74rem; color: #c4eeff; padding: 0.45rem 0.8rem;
+             border-radius: 0.9rem; background: rgba(0, 240, 255, 0.08); border: 1px solid rgba(0, 240, 255, 0.25); }
+.chat-note i { color: #00f0ff; }
+
+/* Conversazione */
+.chat-log { flex: 1; min-height: 6rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.6rem; padding: 0.8rem 0.7rem;
+            border-radius: 1.2rem; background: rgba(2, 8, 24, 0.55); border: 1px solid rgba(255, 255, 255, 0.08); }
+.chat-day { align-self: center; font-size: 0.68rem; font-weight: 700; color: #b8c6e6; padding: 0.2rem 0.7rem; border-radius: 9999px; background: rgba(255, 255, 255, 0.08); }
+.chat-empty { margin: auto; text-align: center; font-size: 0.85rem; color: #b8c6e6; max-width: 15rem; display: flex; flex-direction: column; align-items: center; gap: 0.6rem; }
+.chat-empty i { font-size: 1.8rem; color: #00f0ff; opacity: 0.8; }
+
+.chat-row { display: flex; align-items: flex-end; gap: 0.5rem; }
+.chat-row.mine { flex-direction: row-reverse; }
+.chat-avatar { width: 1.9rem; height: 1.9rem; flex: none; border-radius: 9999px; border: 2px solid rgba(255, 255, 255, 0.55); color: #fff;
+               font-size: 0.68rem; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.chat-bubble { max-width: 78%; padding: 0.5rem 0.8rem 0.35rem; border-radius: 1.15rem; display: flex; flex-direction: column;
+               background: rgba(255, 255, 255, 0.11); border: 1px solid rgba(255, 255, 255, 0.16); border-bottom-left-radius: 0.3rem; }
+.chat-row.mine .chat-bubble { background: linear-gradient(135deg, #1d8bff, #0a4fd0); border-color: rgba(160, 220, 255, 0.45);
+                              border-radius: 1.15rem; border-bottom-right-radius: 0.3rem; box-shadow: 0 4px 14px rgba(0, 102, 255, 0.35); }
+.chat-text { font-size: 0.9rem; font-weight: 600; color: #fff; line-height: 1.3; }
+.chat-time { font-size: 0.64rem; color: rgba(255, 255, 255, 0.75); align-self: flex-end; margin-top: 0.15rem; }
+.chat-new { animation: chat-in 0.25s ease-out both; }
+
+/* Vassoio dei messaggi predefiniti */
+.chat-tray { flex: none; max-height: 38%; overflow-y: auto; padding: 0.7rem 0.75rem 0.8rem; border-radius: 1.2rem;
+             background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12); }
+.chat-tray-title { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #b8c6e6; }
+.chat-group { margin-top: 0.55rem; }
+.chat-group-label { font-size: 0.7rem; font-weight: 700; color: #9fb0d6; margin-bottom: 0.3rem; }
+.chat-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.chat-chip { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 2.75rem; padding: 0.5rem 0.95rem; border-radius: 9999px;
+             font-size: 0.82rem; font-weight: 600; color: #fff; text-align: left;
+             background: rgba(0, 240, 255, 0.1); border: 1px solid rgba(0, 240, 255, 0.38); transition: background 0.2s, transform 0.1s; }
+.chat-chip i { color: #00f0ff; font-size: 0.85rem; }
+.chat-chip:hover { background: rgba(0, 240, 255, 0.22); }
+.chat-chip:active { transform: scale(0.97); }
+
+@keyframes chat-in { from { opacity: 0; transform: translateY(10px) scale(0.97); } to { opacity: 1; transform: none; } }
+@keyframes chat-sheet-up { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .chat-panel, .chat-new { animation: none; } }
+
+/* Barra in basso con 6 voci: le etichette lunghe (es. "Meldungen") non devono uscire dal pulsante */
+.nav-item { min-width: 0; }
+.nav-label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Mappa admin: popup scuro e leggibile */
+.faro-popup .maplibregl-popup-content { background: #0b1730; color: #fff; border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 0.9rem; padding: 0.7rem 1.6rem 0.7rem 0.9rem; font-size: 0.8rem; line-height: 1.35; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); }
+.faro-popup .maplibregl-popup-close-button { color: #fff; font-size: 1.2rem; width: 2rem; height: 2rem; }
+.faro-popup.maplibregl-popup-anchor-top .maplibregl-popup-tip, .faro-popup.maplibregl-popup-anchor-top-left .maplibregl-popup-tip, .faro-popup.maplibregl-popup-anchor-top-right .maplibregl-popup-tip { border-bottom-color: #0b1730; }
+.faro-popup.maplibregl-popup-anchor-bottom .maplibregl-popup-tip, .faro-popup.maplibregl-popup-anchor-bottom-left .maplibregl-popup-tip, .faro-popup.maplibregl-popup-anchor-bottom-right .maplibregl-popup-tip { border-top-color: #0b1730; }
+.faro-popup.maplibregl-popup-anchor-left .maplibregl-popup-tip { border-right-color: #0b1730; }
+.faro-popup.maplibregl-popup-anchor-right .maplibregl-popup-tip { border-left-color: #0b1730; }
+
+/* Pannello informativa: schede Informativa / Norme */
+#privacy-modal.is-open { display: flex; }

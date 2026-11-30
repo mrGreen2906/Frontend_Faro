@@ -1,0 +1,152 @@
+/* ==========================================================
+   FARO - Modalità alta accessibilità (WCAG 2.2 livello AA/AAA)
+   Si attiva con la classe "a11y" su <html> (vedi js/accessibility.js).
+   Va caricato DOPO style.css. Gli !important servono per
+   battere le classi di Tailwind, che viene iniettato a runtime.
+   ========================================================== */
+
+/* --- Pulsante di attivazione (login e registrazione) --- */
+button.a11y-toggle {
+    position: fixed;
+    top: 0.75rem;
+    right: 0.75rem;
+    z-index: 150;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.5rem 1rem;
+    border-radius: 9999px;
+    font: 600 0.8rem/1.2 'Inter', sans-serif;
+    color: #fff;
+    cursor: pointer;
+    background: rgba(10, 20, 45, 0.45);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+button.a11y-toggle:hover { background: rgba(255, 255, 255, 0.12); }
+button.a11y-toggle[aria-pressed="true"] {
+    background: #ffdd00;
+    color: #000;
+    border: 2px solid #fff;
+}
+/* spazio sopra il contenuto per non finire sotto il pulsante */
+body[data-page="login"] main > section,
+body[data-page="register"] main > section { padding-top: 4.5rem !important; }
+
+/* Link "Vai al contenuto" (visibile solo con la tastiera) */
+.skip-link {
+    position: fixed;
+    top: 0.75rem; left: 0.75rem;
+    z-index: 200;
+    padding: 0.75rem 1rem;
+    background: #ffdd00; color: #000;
+    font-weight: 700; border-radius: 0.5rem;
+    transform: translateY(-200%);
+}
+.skip-link:focus { transform: none; }
+
+/* --- Modalità attiva --- */
+html.a11y { font-size: 125%; }               /* testo +25% (WCAG 1.4.4 / 1.4.8) */
+
+html.a11y body {
+    background: #000 !important;
+    color: #fff !important;
+    line-height: 1.6;
+    letter-spacing: 0.01em;
+    -webkit-user-select: text !important;
+    user-select: text !important;
+}
+
+/* Sfondi: via sfumature e bagliori, nero pieno (contrasto massimo) */
+html.a11y .aurora-bg,
+html.a11y section.bg-gradient-to-br { background: #000 !important; background-image: none !important; }
+html.a11y .aurora-bg::before,
+html.a11y .aurora-bg::after { display: none !important; }
+
+/* Testi: tutti i grigi diventano quasi-bianchi (rapporto > 15:1 su nero) */
+html.a11y .text-gray-100, html.a11y .text-gray-200, html.a11y .text-gray-300,
+html.a11y .text-gray-400, html.a11y .text-gray-500, html.a11y .text-gray-600 { color: #f3f6ff !important; }
+html.a11y .text-red-400  { color: #ffb3bf !important; }
+html.a11y .text-blue-400 { color: #9fd0ff !important; }
+html.a11y ::placeholder  { color: #d9deea !important; opacity: 1 !important; }
+html.a11y .text-xs { font-size: 0.875rem !important; line-height: 1.4rem !important; } /* min. ~17,5px */
+
+/* Pannelli: niente trasparenza né sfocatura, bordo netto */
+html.a11y .glass-panel,
+html.a11y .glass-card,
+html.a11y .glass-dock,
+html.a11y .glass-input {
+    background: #000 !important;
+    background-image: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: 2px solid #fff !important;
+    box-shadow: none !important;
+    color: #fff !important;
+}
+html.a11y .opacity-80, html.a11y .opacity-70 { opacity: 1 !important; }
+
+/* Opzione selezionata (card percorsi): non solo colore ma bordo spesso giallo */
+html.a11y .glass-panel.border-faro-accent,
+html.a11y .glass-card.border-faro-accent { border: 4px solid #ffdd00 !important; }
+
+/* Messaggio di errore: bordo + icona + testo, non solo il rosso */
+html.a11y #login-error {
+    background: #000 !important;
+    border: 2px solid #ffb3bf !important;
+    color: #ffd6dc !important;
+    box-shadow: none !important;
+}
+
+/* Pulsanti: tinte piene con testo bianco ≥ 7:1 (prima: bianco su ciano, ~1,3:1) */
+html.a11y .btn-blue {
+    background: #0a3d91 !important; background-image: none !important;
+    border: 2px solid #fff !important; box-shadow: none !important; color: #fff !important;
+}
+html.a11y .btn-red {
+    background: #a8001c !important; background-image: none !important;
+    border: 2px solid #fff !important; box-shadow: none !important; color: #fff !important;
+}
+html.a11y .shadow-glowBlue, html.a11y .shadow-glowRed, html.a11y .shadow-panelShadow { box-shadow: none !important; }
+
+/* Dimensione minima dei bersagli touch: 44x44 px (WCAG 2.5.5) */
+html.a11y button, html.a11y a, html.a11y [role="button"], html.a11y [data-route],
+html.a11y input:not([type="checkbox"]):not(.sr-only) { min-height: 44px; }
+html.a11y button, html.a11y a, html.a11y [role="button"] { min-width: 44px; }
+
+/* Focus molto evidente (WCAG 2.4.7 / 2.4.13) */
+html.a11y :focus-visible {
+    outline: 4px solid #ffdd00 !important;
+    outline-offset: 3px !important;
+}
+html.a11y .peer:focus-visible + div { outline: 4px solid #ffdd00 !important; outline-offset: 3px !important; }
+
+/* Nessuna animazione o transizione (WCAG 2.2.2 / 2.3.3) */
+html.a11y *, html.a11y *::before, html.a11y *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+}
+html.a11y .beam, html.a11y .flare { display: none !important; }
+
+/* Toast e attribuzione mappa */
+html.a11y [role="status"].fixed {
+    background: #000 !important; border: 2px solid #fff !important;
+    color: #fff !important; font-size: 1rem !important; box-shadow: none !important;
+}
+html.a11y .maplibregl-ctrl-attrib { background: #000 !important; color: #fff !important; font-size: 0.8rem !important; }
+html.a11y .maplibregl-ctrl-attrib a { color: #9fd0ff !important; text-decoration: underline; }
+
+html.a11y .map-glow { display: none !important; }
+
+/* Nuovi componenti in modalità accessibile */
+html.a11y .nav-bar { border: 2px solid #fff !important; }
+html.a11y .nav-indicator { background: #0a3d91 !important; border: 2px solid #fff !important; box-shadow: none !important; }
+html.a11y .nav-item { color: #f3f6ff !important; font-size: 0.8rem !important; }
+html.a11y .tandem-tab, html.a11y .lang-btn, html.a11y .switch { background: #000 !important; border: 2px solid #fff !important; color: #fff !important; box-shadow: none !important; }
+html.a11y .tandem-tab[aria-selected="true"], html.a11y .lang-btn[aria-pressed="true"], html.a11y .switch[aria-checked="true"] {
+    background: #0a3d91 !important; border: 3px solid #ffdd00 !important;
+}
+html.a11y .report-tile.report-sent { border: 4px solid #00e676 !important; }
